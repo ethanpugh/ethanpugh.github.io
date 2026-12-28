@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-alt: #ECEAE3;
+  --ink: #141516;
+  --muted: #5F6266;
+  --rule: #D8D5CC;
+  --accent: #D9381E;
+  --accent-ink: #FFFFFF;
+}
+
+html.dark {
+  --bg: #0E0F10;
+  --surface: #151719;
+  --surface-alt: #1B1E21;
+  --ink: #F3F2EE;
+  --muted: #9A9D9F;
+  --rule: #272A2E;
+  --accent: #E04F26;
+  --accent-ink: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.25rem;
+    color-scheme: light;
+    font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean print formatting for recruiter PDF exports */
+@media print {
+  header,
+  button {
+    display: none !important;
+  }
+
+  body,
+  main,
+  section {
+    background: #ffffff !important;
+    color: #141516 !important;
+  }
+
+  article,
+  section > div > div {
+    break-inside: avoid;
+  }
+}
